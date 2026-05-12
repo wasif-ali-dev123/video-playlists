@@ -1,0 +1,23 @@
+cats_video:
+  playlist: favourites
+  video_id: abc123
+  title: Funny Cats Compilation
+  description: A collection of funny cat moments
+  thumbnail_url: https://example.com/cats.jpg
+  views: 100000
+
+rails_intro:
+  playlist: coding
+  video_id: xyz789
+  title: Introduction to Rails
+  description: Learn Ruby on Rails from scratch
+  thumbnail_url: https://example.com/rails.jpg
+  views: 50000
+
+cats_duplicate:
+  playlist: coding
+  video_id: abc123
+  title: Funny Cats Compilation
+  description: A collection of funny cat moments
+  thumbnail_url: https://example.com/cats.jpg
+  views: 100000
