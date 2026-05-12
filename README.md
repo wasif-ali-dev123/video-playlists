@@ -162,23 +162,3 @@ Navigate to a playlist via the sidebar, then click **Remove Video** on the video
 `meta.total` is the total number of videos across all pages. The app calculates `total_pages = (meta.total / 20.0).ceil`.
 
 On API error, `VideosDataService` returns `{ 'videos' => [], 'meta' => { 'total' => 0 } }` and logs the error.
-
-## Known Issues
-
-The following bugs are present in the current codebase and serve as the fix checklist:
-
-1. **[CRITICAL] Search dedup logic is broken** — `VideosController#search_title` calls `.uniq { |entry| entry['id'] != entry['video_id'] }`. Because a video's numeric `id` is never equal to its string `video_id`, the block always returns `true`, so `uniq` treats every entry as a duplicate of the first and returns only one result.  
-   _Fix: deduplicate on `video_id` value instead._
-
-2. **[MEDIUM] Playlist create failure does not show validation errors** — `PlaylistsController#create` redirects to `videos_path` on save failure. The `new.html.erb` template already has an error-display block, but it is never reached because the controller redirects rather than re-rendering.  
-   _Fix: render `new` on failure._
-
-3. **[MINOR] No presence validation on `Playlist#name`** — A playlist can be created with a blank name.  
-   _Fix: add `validates :name, presence: true` to the model._
-
-4. **[MINOR] Flash `notice` maps to wrong Bootstrap class** — `ApplicationHelper#bootstrap_class_for` falls through to `alert-info` for `notice` type; it should return `alert-success`.  
-   _Fix: add a `when 'notice'` branch returning `'alert-success'`._
-
-5. **[ENV] Ruby version not pinned** — `.ruby-version` was empty; project now targets Ruby 3.3.7.
-
-6. **[MISSING] No test suite** — Only Rails-generated boilerplate exists. Models, controllers, and the service object have no test coverage.
